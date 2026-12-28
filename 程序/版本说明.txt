@@ -1,0 +1,12 @@
+PulseHUD v0.1 —— 程序文件夹（程序资源区）
+
+本文件夹是「程序资源区」，只放程序本体与程序自带资源：
+  · PulseHUD.exe   核心程序（PyInstaller 单文件，自带 Python + 依赖）
+  · 字体\ChakraPetch-Bold.ttf 等字体
+
+更新规则：
+  · 发更新包时只需要把新的「程序」文件夹整体打包；对方覆盖旧的「程序」文件夹即可。
+  · 根目录的 PulseHUD.exe 是固定启动器，日常更新不用换。
+  · 根目录的 用户数据\ 是用户自己的数据（background.ini、global_presets.json、position.ini、
+    音乐\、报告\ 等），更新时绝对不能删除或覆盖。
+  · 整体预设单独保存在 用户数据\global_presets.json（带 .bak），不随本文件夹更新变化。

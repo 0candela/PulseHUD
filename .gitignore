@@ -1,0 +1,123 @@
+# ============================================================
+# PulseHUD 本地 Git 忽略规则
+# 仅跟踪源码、测试、工具与项目自带资源；
+# 真实用户数据、数据库、授权文件、音乐、缓存、构建产物与本地备份一律不纳入版本管理。
+# ============================================================
+
+# --- 虚拟环境 ---
+.venv/
+venv/
+env/
+
+# --- 用户数据目录（真实配置、数据库、音乐、历史连接记录等） ---
+用户数据/
+**/用户数据/
+
+# --- 配置文件/运行数据（避免误提交真实用户配置） ---
+position.ini
+background.ini
+connect_sessions.json
+global_presets.json
+
+# --- 数据库及数据库备份 ---
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db-journal
+*.db-wal
+*.db-shm
+*.bak
+*.backup
+*.orig
+
+# --- 授权文件、密钥与凭据 ---
+license.key
+*.key
+*.lic
+*.license
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.cer
+*.crt
+.env
+.env.*
+*.secret
+*.token
+secrets/
+credentials/
+
+# --- 音乐、音频与视频 ---
+*.mp3
+*.mp2
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.aac
+*.wma
+*.ape
+*.opus
+*.mid
+*.midi
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# --- 非源码素材、第三方工具目录与本地备份/构建目录 ---
+音视频素材/
+宣发素材/
+截图预览/
+备份/
+backup/
+backups/
+构建/
+发布/
+build/
+dist/
+*.egg-info/
+
+# --- 本地运行日志与临时文件 ---
+*.log
+logs/
+日志/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Python 缓存与测试/静态检查缓存 ---
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- 构建产物与可执行文件（字体等程序自带资源不在此列） ---
+PulseHUD.exe
+程序/PulseHUD.exe
+*.exe
+*.dll
+*.so
+*.dylib
+*.msi

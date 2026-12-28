@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heartwidget"
+version = "0.1.0"
+authors = [{ name = "清戌渡" }]
+description = "PulseHUD v0.1（Python 重构版）：bleak + numpy + PySide6 桌面心率 HUD；实际测试设备为小米手环 10 Pro NFC"
+requires-python = ">=3.11"
+dependencies = [
+    "bleak>=3.0,<4",
+    "numpy>=2.0",
+    "PySide6-Essentials>=6.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6.0"]
+
+[project.scripts]
+heartwidget = "heartwidget.app:main"
+
+[tool.setuptools.packages.find]
+include = ["heartwidget*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = '-m "not real_data"'
+markers = [
+    "real_data: 真实用户数据/真实音频集成测试；默认排除，需显式设置 PULSEHUD_RUN_REAL_DATA_INTEGRATION=1 并加 -m real_data 后运行",
+]
