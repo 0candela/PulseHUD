@@ -52,7 +52,79 @@ jobs:
             throw "用户数据 directory must remain empty"
           }
 
+      - name: Prepare ASCII font directory
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:RUNNER_TEMP)) {
+            throw "RUNNER_TEMP is not set"
+          }
+          $fontDir = Join-Path $env:RUNNER_TEMP "pulsehud-fonts"
+          if ($fontDir -match '[^\x20-\x7E]') {
+            throw "Font directory path must contain only ASCII characters: $fontDir"
+          }
+          if (Test-Path -LiteralPath $fontDir) {
+            Remove-Item -LiteralPath $fontDir -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path $fontDir | Out-Null
+
+          $sourceFont = Join-Path (Get-Location).Path "程序\字体\ChakraPetch-Bold.ttf"
+          $targetFont = Join-Path $fontDir "ChakraPetch-Bold.ttf"
+          if (-not (Test-Path -LiteralPath $sourceFont -PathType Leaf)) {
+            throw "Source font not found: $sourceFont"
+          }
+          Copy-Item -LiteralPath $sourceFont -Destination $targetFont
+          if (-not (Test-Path -LiteralPath $targetFont -PathType Leaf)) {
+            throw "Font copy failed: $targetFont"
+          }
+          $sourceSize = (Get-Item -LiteralPath $sourceFont).Length
+          $targetSize = (Get-Item -LiteralPath $targetFont).Length
+          if ($targetSize -le 0) {
+            throw "Copied font is empty: $targetFont"
+          }
+          if ($targetSize -ne $sourceSize) {
+            throw "Copied font size mismatch: $targetSize != $sourceSize"
+          }
+          if (@(Get-ChildItem -LiteralPath $fontDir -Force).Count -ne 1) {
+            throw "Font directory must contain only ChakraPetch-Bold.ttf"
+          }
+          "Prepared ASCII font directory: $fontDir ($targetSize bytes)"
+
+      - name: Verify Chakra Petch font in Qt
+        shell: pwsh
+        env:
+          QT_QPA_FONTDIR: '${{ runner.temp }}\pulsehud-fonts'
+        run: |
+          @'
+          import os
+          from PySide6.QtGui import QFont, QFontDatabase, QFontInfo, QGuiApplication
+
+          app = QGuiApplication([])
+          families = set(QFontDatabase.families())
+          styles = set(QFontDatabase.styles("Chakra Petch")) if "Chakra Petch" in families else set()
+          font = QFont("Chakra Petch")
+          font.setPixelSize(24)
+          resolved_family = QFontInfo(font).family()
+
+          print("QT_QPA_FONTDIR:", os.environ.get("QT_QPA_FONTDIR"))
+          print("Qt font families:", sorted(families))
+          print("Chakra Petch styles:", sorted(styles))
+          print("Resolved family:", resolved_family)
+
+          if "Chakra Petch" not in families:
+              raise SystemExit("Chakra Petch is not registered in the Qt font database")
+          if "Bold" not in styles:
+              raise SystemExit("Chakra Petch Bold style is not registered in the Qt font database")
+          if resolved_family != "Chakra Petch":
+              raise SystemExit(f"QFont resolved to unexpected family: {resolved_family}")
+          print("Chakra Petch font preflight passed")
+          '@ | python -B -
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
       - name: Run offline tests
         shell: pwsh
+        env:
+          QT_QPA_FONTDIR: '${{ runner.temp }}\pulsehud-fonts'
         run: |
           python -B -m pytest -q -m "not real_data" --ignore=tests/test_real_data_integration.py
