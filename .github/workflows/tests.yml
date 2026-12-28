@@ -126,5 +126,6 @@ jobs:
         shell: pwsh
         env:
           QT_QPA_FONTDIR: '${{ runner.temp }}\pulsehud-fonts'
+          TZ: CST-8
         run: |
           python -B -m pytest -q -m "not real_data" --ignore=tests/test_real_data_integration.py
