@@ -1,0 +1,57 @@
+# PulseHUD line-ending rules
+# Keep normal text files LF in the repository and in working trees,
+# independent of Windows core.autocrlf settings.
+* text=auto eol=lf
+
+# Text source, tests, documentation and configuration
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.conf text eol=lf
+*.cs text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.xml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Binary resources and artifacts must never be line-ending converted
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.pyc binary
+*.pyo binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.zip binary
+*.pdf binary
+
+# Frozen-byte exceptions: these seven files are hashed from raw working-tree
+# bytes by frozen SHA-256 tests, and the existing expected hashes correspond to
+# CRLF bytes. Keep CRLF checkout for them without changing source logic or
+# frozen hash expectations.
+heartwidget/config/settings.py text eol=crlf
+heartwidget/ui/dialogs/holo_paint.py text eol=crlf
+heartwidget/ui/dialogs/settings_dialog.py text eol=crlf
+heartwidget/ui/dialogs/soul_sync_dialog.py text eol=crlf
+heartwidget/ui/glb_preview.py text eol=crlf
+heartwidget/ui/main_window.py text eol=crlf
+heartwidget/ui/painters/soundwave.py text eol=crlf
