@@ -1,0 +1,58 @@
+name: Offline tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          architecture: x64
+          cache: pip
+
+      - name: Install pinned dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . "pytest==9.2.0" "PySide6-Essentials==6.12.1" "shiboken6==6.12.1" "numpy==2.5.5" "bleak==3.1.0"
+
+      - name: Prepare empty user data placeholder
+        shell: pwsh
+        run: |
+          if ($env:PULSEHUD_RUN_REAL_DATA_INTEGRATION -eq "1") {
+            throw "Real data integration must not be enabled in CI"
+          }
+          if (Test-Path -LiteralPath "用户数据") {
+            throw "Unexpected 用户数据 directory in clean checkout"
+          }
+          New-Item -ItemType Directory -Path "用户数据" | Out-Null
+          if (Get-ChildItem -LiteralPath "用户数据" -Force) {
+            throw "用户数据 directory must remain empty"
+          }
+
+      - name: Run offline tests
+        shell: pwsh
+        run: |
+          python -B -m pytest -q -m "not real_data" --ignore=tests/test_real_data_integration.py
