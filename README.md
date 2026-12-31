@@ -8,6 +8,29 @@
 - 版本号：`0.1.0`（`pyproject.toml` / `heartwidget/__init__.py`），不维护版本历史
 - 授权状态：**当前版本暂不启用离线授权验证，用户无需提供授权文件。**
 
+## 🎬 项目视频介绍 | Video Introduction
+
+### 中文视频（Chinese）
+
+想了解 PulseHUD 的实际运行效果和完整功能？欢迎观看 B 站视频：
+
+👉 **[点击观看 PulseHUD 完整介绍视频](https://www.bilibili.com/video/BV1qL2szwErY/)**
+
+视频内容包括：
+- 实时心率监测与 HUD 展示
+- HRV 分析与状态观察
+- 桌面界面与样式自定义
+- 心率区间音乐联动
+- 软件实际运行演示
+
+### English
+
+Want to see PulseHUD in action? Watch the complete feature demonstration on Bilibili.
+
+👉 **[Watch the PulseHUD Video Introduction](https://www.bilibili.com/video/BV1qL2szwErY/)**
+
+*Note: The video is currently available in Chinese.*
+
 ---
 
 ## 一、三层架构
